@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>오프라인 PDF·스캔·규격 툴킷 | GgoomDev</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f4f6f5;
+      --surface: #ffffff;
+      --text: #141c18;
+      --muted: #4b5a53;
+      --primary: #0f5132;
+      --badge-bg: #d6f0e3;
+      --border: #dfe5e2;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0e1412;
+        --surface: #151e1b;
+        --text: #e6efea;
+        --muted: #a6b7b0;
+        --primary: #6ad6a4;
+        --badge-bg: #144530;
+        --border: #26342f;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .container { max-width: 760px; margin: 0 auto; padding: 36px 20px 64px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 18px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--badge-bg);
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 13px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 { margin: 0 0 8px; font-size: 26px; }
+    h2 { margin: 0 0 12px; font-size: 18px; color: var(--primary); }
+    p { margin: 0 0 12px; color: var(--muted); }
+    ul { margin: 0; padding-left: 20px; color: var(--muted); }
+    li { margin-bottom: 6px; }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    a.btn {
+      display: inline-block;
+      text-decoration: none;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 14px;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--bg);
+    }
+    a.btn.primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+    @media (prefers-color-scheme: dark) {
+      a.btn.primary { color: #06291a; }
+    }
+    footer { text-align: center; font-size: 13px; color: var(--muted); margin-top: 28px; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="card">
+      <span class="badge">100% Offline · Zero Ads · Zero Subscriptions</span>
+      <h1>오프라인 PDF·스캔·규격 툴킷</h1>
+      <p><strong>Offline PDF &amp; Scan Toolkit</strong> — by <strong>GgoomDev</strong></p>
+      <p>
+        서버·계정·클라우드·광고·구독 없이 기기 내부에서만 안전하게 동작하는 Android PDF 유틸리티입니다.
+        모든 작업은 임시 샌드박스에서 검증 후 새 사본으로 저장되어 원본 문서를 절대 훼손하지 않습니다.
+      </p>
+      <div class="links">
+        <a class="btn primary" href="./privacy.html">개인정보처리방침 (Privacy Policy)</a>
+        <a class="btn" href="./terms.html">서비스 약관 (Terms of Service)</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>핵심 기능 / Key Features</h2>
+      <ul>
+        <li><strong>무료 기능 (Free Forever, No Watermarks):</strong> PDF 뷰어(핀치 줌·야간 반전·본문 검색·텍스트 읽기 모드·이어보기), 메타데이터 확인, 소량 병합/분할, 개별 페이지 정리(90° 회전·순서 변경·삭제)</li>
+        <li><strong>프로 1회성 해금 (One-Time Non-Consumable Unlock, ₩4,900):</strong> 용량 맞춤 압축, A4·여백·DPI 규격 출력(PDF 및 스캔 이미지), 한글/영문 일괄 워터마크, 128-bit 일괄 암호화, 무제한 페이지 병합/분할</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>고객 지원 / Support</h2>
+      <p>문의 및 구매 복원 지원은 아래 이메일로 연락해 주세요.</p>
+      <p><strong>Developer:</strong> GgoomDev<br />
+         <strong>Email:</strong> <a href="mailto:ggoomdev@gmail.com" style="color: var(--primary);">ggoomdev@gmail.com</a></p>
+    </section>
+
+    <footer>© 2026 GgoomDev. All rights reserved.</footer>
+  </main>
+</body>
+</html>
