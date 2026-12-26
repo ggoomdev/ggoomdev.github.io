@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#F7F8FA" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#131518" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/png" href="./assets/app-icon.png" />
+  <link rel="apple-touch-icon" href="./assets/app-icon.png" />
+  <meta property="og:title" content="OffDocs — 100% 오프라인 문서 리더 & 툴킷 | GgoomDev" />
+  <meta property="og:description" content="서버·광고·구독 없이 PDF·Word·Excel·PPT·HWP·TXT·CSV·MD·JSON·XML 10개 포맷 열람 및 62종 오프라인 도구 제공" />
+  <meta property="og:image" content="https://ggoomdev.github.io/pdf-toolkit/assets/feature-graphic.png" />
+  <meta name="twitter:card" content="summary_large_image" />
   <title>OffDocs | GgoomDev</title>
   <style>
     :root {
@@ -49,8 +55,32 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 26px;
+      padding: 24px 26px;
       margin-bottom: 18px;
+    }
+    .feature-banner {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1024 / 500;
+      object-fit: cover;
+      border-radius: 15px;
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .app-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 15px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(14, 24, 38, 0.12);
     }
     .badge {
       display: inline-block;
@@ -93,8 +123,26 @@
     <div class="nav"><a href="../">← GgoomDev 스튜디오 홈</a></div>
 
     <section class="card">
-      <span class="badge">100% Offline · Zero Ads · Zero Subscriptions</span>
-      <h1>OffDocs</h1>
+      <img
+        class="feature-banner"
+        src="./assets/feature-graphic.png"
+        alt="OffDocs — 100% 오프라인 문서 리더 · 62종 PDF·오피스 툴킷"
+        width="1024"
+        height="500"
+      />
+      <div class="brand-row">
+        <img
+          class="app-icon"
+          src="./assets/app-icon.png"
+          alt="OffDocs 앱 아이콘"
+          width="58"
+          height="58"
+        />
+        <div>
+          <span class="badge" style="margin-bottom: 6px;">100% Offline · Zero Ads · Zero Subscriptions</span>
+          <h1 style="margin: 0;">OffDocs</h1>
+        </div>
+      </div>
       <p><strong>OffDocs: Offline PDF &amp; Docs</strong> — by <strong>GgoomDev</strong></p>
       <p>
         서버·계정·클라우드·광고·구독 없이 기기 내부에서만 안전하게 동작하는 Android 10개 포맷 오프라인 문서 리더 &amp; 툴킷입니다.

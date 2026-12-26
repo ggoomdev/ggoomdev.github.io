@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#F7F8FA" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#131518" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/png" href="./assets/app-icon.png" />
+  <link rel="apple-touch-icon" href="./assets/app-icon.png" />
+  <meta property="og:title" content="개인정보처리방침 (Privacy Policy) | OffDocs" />
+  <meta property="og:description" content="OffDocs — 100% 오프라인 문서 리더 & 62종 PDF·오피스 툴킷 개인정보처리방침" />
+  <meta property="og:image" content="https://ggoomdev.github.io/pdf-toolkit/assets/feature-graphic.png" />
+  <meta name="twitter:card" content="summary_large_image" />
   <title>개인정보처리방침 (Privacy Policy) | OffDocs</title>
   <style>
     :root {
@@ -88,10 +94,34 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 22px;
-      padding: 24px 26px;
+      padding: 20px 22px 24px;
       margin-bottom: 18px;
     }
-    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .feature-banner {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1024 / 500;
+      object-fit: cover;
+      border-radius: 15px;
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+    .hero-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+    .app-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(14, 24, 38, 0.12);
+    }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
     .badge {
       display: inline-block;
       background: var(--primary-container);
@@ -171,16 +201,34 @@
     </div>
 
     <header class="hero-card">
+      <img
+        class="feature-banner"
+        src="./assets/feature-graphic.png"
+        alt="OffDocs — 100% 오프라인 문서 리더 · 62종 PDF·오피스 툴킷"
+        width="1024"
+        height="500"
+      />
+      <div class="hero-brand">
+        <img
+          class="app-icon"
+          src="./assets/app-icon.png"
+          alt="OffDocs 앱 아이콘"
+          width="56"
+          height="56"
+        />
+        <div>
+          <div class="hero-title">OffDocs 개인정보처리방침</div>
+          <p class="hero-sub">
+            OffDocs (Offline PDF &amp; Docs) · 서버·계정·광고·추적 없는 100% 오프라인 문서 앱
+          </p>
+        </div>
+      </div>
       <div class="badges">
         <span class="badge">100% Offline</span>
         <span class="badge">Zero Data Collection</span>
         <span class="badge">Zero Ads</span>
         <span class="badge pro">One-Time PRO · No Subscription</span>
       </div>
-      <div class="hero-title">OffDocs 개인정보처리방침</div>
-      <p class="hero-sub">
-        OffDocs (Offline PDF &amp; Docs)는 서버·계정·광고·추적 없이 기기 내부에서만 안전하게 문서를 열람·변환·편집하는 오프라인 문서 앱입니다.
-      </p>
     </header>
 
     <article class="card" id="ko">

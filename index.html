@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#F7F8FA" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#131518" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/png" href="./pdf-toolkit/assets/app-icon.png" />
+  <link rel="apple-touch-icon" href="./pdf-toolkit/assets/app-icon.png" />
+  <meta property="og:title" content="GgoomDev — Indie Mobile App Studio" />
+  <meta property="og:image" content="https://ggoomdev.github.io/pdf-toolkit/assets/feature-graphic.png" />
   <title>GgoomDev — Indie Mobile App Studio</title>
   <style>
     :root {
@@ -64,6 +68,30 @@
       padding: 26px;
       margin-bottom: 16px;
     }
+    .feature-banner {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1024 / 500;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .app-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+    .app-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(14, 24, 38, 0.12);
+    }
     .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
     a.btn {
       display: inline-block;
@@ -98,8 +126,28 @@
     <section>
       <h2>Apps</h2>
       <article class="card">
-        <span class="badge">Android · 100% Offline</span>
-        <h3>OffDocs (Offline PDF &amp; Docs)</h3>
+        <a href="./pdf-toolkit/" style="display: block;">
+          <img
+            class="feature-banner"
+            src="./pdf-toolkit/assets/feature-graphic.png"
+            alt="OffDocs — 100% 오프라인 문서 리더 · 62종 PDF·오피스 툴킷"
+            width="1024"
+            height="500"
+          />
+        </a>
+        <div class="app-header">
+          <img
+            class="app-icon"
+            src="./pdf-toolkit/assets/app-icon.png"
+            alt="OffDocs 앱 아이콘"
+            width="54"
+            height="54"
+          />
+          <div>
+            <span class="badge" style="margin-bottom: 4px;">Android · 100% Offline</span>
+            <h3 style="margin: 0;">OffDocs (Offline PDF &amp; Docs)</h3>
+          </div>
+        </div>
         <p>
           서버·계정·광고·구독 없이 기기 내부에서만 동작하는 원본 보존 오프라인 문서 리더 &amp; 툴킷.
           PDF·Word·Excel·PPT·HWP·TXT·CSV·MD·JSON·XML 10개 포맷 열람 및 34종 기본 도구 무료 제공, 1회성 영구 해금(₩4,900)으로

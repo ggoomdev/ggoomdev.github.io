@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#F7F8FA" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#131518" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/png" href="./assets/app-icon.png" />
+  <link rel="apple-touch-icon" href="./assets/app-icon.png" />
+  <meta property="og:title" content="서비스 약관 (Terms of Service) | OffDocs" />
+  <meta property="og:image" content="https://ggoomdev.github.io/pdf-toolkit/assets/feature-graphic.png" />
   <title>서비스 약관 (Terms of Service) | OffDocs</title>
   <style>
     :root {
@@ -52,6 +56,25 @@
       padding: 28px 26px;
       margin-bottom: 20px;
     }
+    .brand-bar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+    }
+    .app-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .brand-title { font-size: 18px; font-weight: 700; margin: 0 0 2px; }
+    .brand-sub { font-size: 13px; color: var(--muted); margin: 0; }
     h1 { margin: 0 0 6px; font-size: 22px; letter-spacing: -0.01em; }
     h2 {
       margin: 24px 0 10px;
@@ -75,6 +98,14 @@
       <a href="./index.html">← OffDocs</a>
       <a href="./privacy.html">개인정보처리방침</a>
       <a href="../">GgoomDev 홈</a>
+    </div>
+
+    <div class="brand-bar">
+      <img class="app-icon" src="./assets/app-icon.png" alt="OffDocs 앱 아이콘" width="48" height="48" />
+      <div>
+        <div class="brand-title">OffDocs 서비스 이용약관</div>
+        <p class="brand-sub">OffDocs (Offline PDF &amp; Docs) · by GgoomDev</p>
+      </div>
     </div>
 
     <article class="card">
