@@ -18,14 +18,12 @@
       --bg: #F7F8FA;
       --surface: #FFFFFF;
       --surface-variant: #F1F3F6;
-      --surface-container: #F5F7FA;
       --text: #1A1D21;
       --muted: #5A6370;
       --primary: #2D5A88;
       --on-primary: #FFFFFF;
       --primary-container: #E7EFF7;
       --on-primary-container: #1C3C5E;
-      --tertiary: #9A5B13;
       --tertiary-container: #FBF1E1;
       --on-tertiary-container: #4A2A06;
       --border: #E2E6EC;
@@ -36,14 +34,12 @@
         --bg: #131518;
         --surface: #1B1E23;
         --surface-variant: #252931;
-        --surface-container: #232830;
         --text: #E6E9EE;
         --muted: #9AA3B0;
         --primary: #7BA3CE;
         --on-primary: #0E1F33;
         --primary-container: #1D2836;
         --on-primary-container: #EAF1FA;
-        --tertiary: #E2B46E;
         --tertiary-container: #2F2619;
         --on-tertiary-container: #F6DFB8;
         --border: #2D333D;
@@ -51,20 +47,15 @@
       }
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Noto Sans KR", "PingFang SC", "Hiragino Sans", sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.72;
       word-break: keep-all;
       -webkit-font-smoothing: antialiased;
     }
-    /* Language visibility */
-    html[data-lang="en"] [data-i18n="ko"] { display: none !important; }
-    html[data-lang="ko"] [data-i18n="en"] { display: none !important; }
-
     .container { max-width: 820px; margin: 0 auto; padding: 24px 20px 64px; }
     .topbar {
       display: flex;
@@ -77,32 +68,33 @@
     .nav { display: flex; flex-wrap: wrap; gap: 14px; font-size: 14px; font-weight: 600; }
     .nav a { color: var(--primary); text-decoration: none; }
     .nav a:hover { text-decoration: underline; }
-    .lang-toggle {
+    .lang-picker {
       display: inline-flex;
       align-items: center;
+      gap: 6px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 3px;
-      gap: 2px;
+      padding: 4px 12px 4px 10px;
+      color: var(--muted);
     }
-    .lang-btn {
-      appearance: none;
+    .lang-picker:focus-within { border-color: var(--primary); }
+    .lang-picker svg { width: 15px; height: 15px; flex-shrink: 0; color: var(--primary); }
+    .lang-picker select {
+      appearance: auto;
       border: 0;
       background: transparent;
-      color: var(--muted);
+      color: var(--text);
       font-family: inherit;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 600;
-      padding: 5px 13px;
-      border-radius: 999px;
       cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease;
+      outline: none;
+      padding: 2px 2px;
     }
-    .lang-btn:hover { color: var(--text); }
-    .lang-btn.active {
-      background: var(--primary);
-      color: var(--on-primary);
+    .lang-picker select option {
+      background: var(--surface);
+      color: var(--text);
     }
     .hero-card {
       background: var(--surface);
@@ -192,199 +184,98 @@
       border: 1px solid var(--border);
     }
     a { color: var(--primary); }
-    footer {
-      text-align: center;
-      font-size: 13px;
-      color: var(--muted);
-      margin-top: 28px;
-    }
+    footer { text-align: center; font-size: 13px; color: var(--muted); margin-top: 28px; }
   </style>
 </head>
-<body>
+<body data-page="privacy" data-asset-base="./assets">
   <main class="container">
     <div class="topbar">
       <div class="nav">
-        <a href="./index.html" data-i18n="en">← OffDocs</a>
-        <a href="./terms.html" data-i18n="en">Terms of Service</a>
-        <a href="../" data-i18n="en">GgoomDev Home</a>
-        <a href="./index.html" data-i18n="ko">← OffDocs</a>
-        <a href="./terms.html" data-i18n="ko">서비스 약관</a>
-        <a href="../" data-i18n="ko">GgoomDev 홈</a>
+        <a href="./index.html" data-t="navApp">← OffDocs</a>
+        <a href="./terms.html" data-t="navTerms">Terms of Service</a>
+        <a href="../" data-t="navHome">GgoomDev Home</a>
       </div>
-      <div class="lang-toggle" role="group" aria-label="Language selector">
-        <button type="button" class="lang-btn active" data-set-lang="en" aria-pressed="true">English</button>
-        <button type="button" class="lang-btn" data-set-lang="ko" aria-pressed="false">한국어</button>
-      </div>
+      <label class="lang-picker" aria-label="Language">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M2 12h20"></path>
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+        </svg>
+        <select id="lang-select" aria-label="Select language">
+          <option value="en">English</option>
+        </select>
+      </label>
     </div>
 
     <header class="hero-card">
       <img
+        id="hero-banner"
         class="feature-banner"
-        data-i18n="en"
         src="./assets/feature-graphic-en.png"
         alt="OffDocs — 100% Offline Document Reader & 62-Tool Toolkit"
         width="1024"
         height="500"
       />
-      <img
-        class="feature-banner"
-        data-i18n="ko"
-        src="./assets/feature-graphic-ko.png"
-        alt="OffDocs — 100% 오프라인 문서 리더 · 62종 PDF·오피스 툴킷"
-        width="1024"
-        height="500"
-      />
       <div class="hero-brand">
-        <img
-          class="app-icon"
-          src="./assets/app-icon.png"
-          alt="OffDocs App Icon"
-          width="56"
-          height="56"
-        />
-        <div data-i18n="en">
-          <div class="hero-title">OffDocs Privacy Policy</div>
-          <p class="hero-sub">
+        <img class="app-icon" src="./assets/app-icon.png" alt="OffDocs App Icon" width="56" height="56" />
+        <div>
+          <div class="hero-title" data-t="privacyHeroTitle">OffDocs Privacy Policy</div>
+          <p class="hero-sub" data-t="privacyHeroSub">
             OffDocs (Offline PDF &amp; Docs) · 100% on-device document reader &amp; toolkit with zero servers, ads, or tracking.
           </p>
         </div>
-        <div data-i18n="ko">
-          <div class="hero-title">OffDocs 개인정보처리방침</div>
-          <p class="hero-sub">
-            OffDocs (Offline PDF &amp; Docs) · 서버·계정·광고·추적 없는 100% 오프라인 문서 앱
-          </p>
-        </div>
       </div>
-      <div class="badges" data-i18n="en">
-        <span class="badge">100% Offline</span>
-        <span class="badge">Zero Data Collection</span>
-        <span class="badge">Zero Ads</span>
-        <span class="badge pro">One-Time PRO · No Subscription</span>
-      </div>
-      <div class="badges" data-i18n="ko">
-        <span class="badge">100% 오프라인</span>
-        <span class="badge">개인정보 미수집</span>
-        <span class="badge">무광고</span>
-        <span class="badge pro">PRO 1회성 해금 · 구독 없음</span>
+      <div class="badges">
+        <span class="badge" data-t="bOffline">100% Offline</span>
+        <span class="badge" data-t="bZeroData">Zero Data Collection</span>
+        <span class="badge" data-t="bZeroAds">Zero Ads</span>
+        <span class="badge pro" data-t="bPro">One-Time PRO · No Subscription</span>
       </div>
     </header>
 
-    <article class="card" id="en" lang="en" data-i18n="en">
-      <h1>Privacy Policy</h1>
-      <div class="meta">App: OffDocs (Offline PDF &amp; Docs) | Developer: GgoomDev | Effective Date: December 26, 2026</div>
+    <article class="card">
+      <h1 data-t="privacyH1">Privacy Policy</h1>
+      <div class="meta" data-t="privacyMeta">App: OffDocs (Offline PDF &amp; Docs) | Developer: GgoomDev | Effective Date: December 26, 2026</div>
 
-      <div class="callout">
+      <div class="callout" data-t="privacyCallout">
         We do not collect, transmit, store on external servers, or share any personal data.
       </div>
 
-      <h2>1. Data Collection &amp; Network Permissions</h2>
+      <h2 data-t="pH2_1">1. Data Collection &amp; Network Permissions</h2>
       <ul>
-        <li>No account registration, login, cloud sync, analytics SDKs, or advertising SDKs are included.</li>
-        <li>The app explicitly removes <code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>, and <code>AD_ID</code> permissions at build time.</li>
-        <li>All documents and images you open, convert, compare, or edit — including <strong>PDF, Word (DOCX/DOC), Excel (XLSX/XLS), PPT (PPTX/PPT), HWP (HWPX/HWP), TXT/LOG, CSV, Markdown (MD), JSON, and XML</strong> — are processed 100% locally on your device and never uploaded anywhere.</li>
+        <li data-th="p1_1">No account registration, login, cloud sync, analytics SDKs, or advertising SDKs are included.</li>
+        <li data-th="p1_2">The app explicitly removes <code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>, and <code>AD_ID</code> permissions at build time.</li>
+        <li data-th="p1_3">All documents and images you open, convert, compare, or edit — including <strong>PDF, Word (DOCX/DOC), Excel (XLSX/XLS), PPT (PPTX/PPT), HWP (HWPX/HWP), TXT/LOG, CSV, Markdown (MD), JSON, XML</strong> — are processed 100% locally on your device and never uploaded anywhere.</li>
       </ul>
 
-      <h2>2. Local File Access, Camera Capture &amp; Temporary Files</h2>
+      <h2 data-t="pH2_2">2. Local File Access, Camera Capture &amp; Temporary Files</h2>
       <ul>
-        <li><strong>Copy-First SAF Access:</strong> Core file opening and saving rely on the Android Storage Access Framework (<code>SAF</code>), accessing only user-selected documents and saving outputs as new copies so original files are never overwritten.</li>
-        <li><strong>Optional All-Files Access (<code>MANAGE_EXTERNAL_STORAGE</code>):</strong> Only when explicitly granted by the user to browse and organize local documents (such as Downloads and Documents folders) inside the app library, OffDocs indexes local document metadata strictly offline. The app remains fully usable via <code>SAF</code> without this permission, and no file lists or contents ever leave your device.</li>
-        <li><strong>Zero-Permission Camera Capture:</strong> Document scan capture delegates to Android's system camera intent via an app-private <code>FileProvider</code> scoped strictly to <code>cacheDir/camera_scans</code>.</li>
-        <li><strong>Automatic Sandbox Cleanup:</strong> All viewing, scan correction, annotations, merging, splitting, compression, signing, true redaction, metadata scrubbing, encryption, format conversion, and diff comparison run in an isolated temporary cache that is automatically cleared on completion, error, or app restart (with manual cache clearing also available in-app).</li>
-        <li><strong>On-Device Preferences Only (<code>allowBackup=false</code>):</strong> Theme mode (Light/Dark), recent/bookmarked/pinned document entries, last read positions, custom category tab order, quick shortcut presets, favorite/recent tools, annotation/signature presets, local library index cache, and offline Pro entitlement cache stay strictly on-device with cloud backup disabled.</li>
-        <li><strong>Incognito Reading Mode:</strong> Skips recording recent history and reading positions and purges session cache immediately on exit.</li>
+        <li data-th="p2_1"><strong>Copy-First SAF Access:</strong> Core file opening and saving rely on the Android Storage Access Framework (<code>SAF</code>), accessing only user-selected documents and saving outputs as new copies so original files are never overwritten.</li>
+        <li data-th="p2_2"><strong>Optional All-Files Access (<code>MANAGE_EXTERNAL_STORAGE</code>):</strong> Only when explicitly granted by the user to browse and organize local documents (such as Downloads and Documents folders) inside the app library, OffDocs indexes local document metadata strictly offline. The app remains fully usable via <code>SAF</code> without this permission, and no file lists or contents ever leave your device.</li>
+        <li data-th="p2_3"><strong>Zero-Permission Camera Capture:</strong> Document scan capture delegates to Android's system camera intent via an app-private <code>FileProvider</code> scoped strictly to <code>cacheDir/camera_scans</code>.</li>
+        <li data-th="p2_4"><strong>Automatic Sandbox Cleanup:</strong> All viewing, scan correction, annotations, merging, splitting, compression, signing, true redaction, metadata scrubbing, encryption, format conversion, and diff comparison run in an isolated temporary cache that is automatically cleared on completion, error, or app restart (manual cache clearing is also available in-app).</li>
+        <li data-th="p2_5"><strong>On-Device Preferences Only (<code>allowBackup=false</code>):</strong> Theme mode (Light/Dark), recent/bookmarked/pinned documents, last read positions, custom category tab order, quick shortcut presets, favorite/recent tools, annotation/signature presets, local library index cache, and offline Pro entitlement cache stay strictly on-device with cloud backup disabled.</li>
+        <li data-th="p2_6"><strong>Incognito Reading Mode:</strong> Skips recording recent history and reading positions and purges session cache immediately on exit.</li>
       </ul>
 
-      <h2>3. In-App Purchases (Google Play Billing)</h2>
-      <p>
+      <h2 data-t="pH2_3">3. In-App Purchases (Google Play Billing)</h2>
+      <p data-th="p3_1">
         The optional <strong>one-time non-consumable Pro unlock</strong> (no subscriptions) and purchase restoration are handled exclusively through Google Play Billing.
         Payment details are managed directly by Google LLC under Google's Privacy Policy; the developer never receives or stores your payment card information.
       </p>
 
-      <h2>4. Children's Privacy</h2>
-      <p>OffDocs does not collect any personal information from users of any age.</p>
+      <h2 data-t="pH2_4">4. Children's Privacy</h2>
+      <p data-t="p4_1">OffDocs does not collect any personal information from users of any age.</p>
 
-      <h2>5. Policy Updates &amp; Contact</h2>
-      <p>
+      <h2 data-t="pH2_5">5. Policy Updates &amp; Contact</h2>
+      <p data-th="p5_1">
         Any changes to this Privacy Policy will be posted on this page. For privacy inquiries, please contact <strong>GgoomDev</strong> at
         <a href="mailto:ggoomdev@gmail.com">ggoomdev@gmail.com</a>.
       </p>
     </article>
 
-    <article class="card" id="ko" lang="ko" data-i18n="ko">
-      <h1>개인정보처리방침</h1>
-      <div class="meta">앱 이름: OffDocs | 개발자: GgoomDev | 최종 갱신 및 시행일: 2026년 12월 26일</div>
-
-      <div class="callout">
-        본 앱은 어떠한 개인정보도 수집, 저장, 외부 전송 또는 제3자 공유하지 않습니다.
-      </div>
-
-      <h2>1. 수집하는 개인정보 항목 및 네트워크 권한</h2>
-      <ul>
-        <li>회원가입, 로그인, 계정 생성 및 클라우드 동기화 기능이 없습니다.</li>
-        <li>앱 매니페스트에서 인터넷(<code>INTERNET</code>), 네트워크 상태(<code>ACCESS_NETWORK_STATE</code>), 광고 ID(<code>AD_ID</code>) 권한을 명시적으로 제거했으며, 백엔드 서버·분석 SDK·광고 SDK를 일절 포함하지 않습니다.</li>
-        <li>사용자가 열거나 변환·편집하는 모든 문서(<strong>PDF, Word(DOCX·DOC), Excel(XLSX·XLS), PPT(PPTX·PPT), HWP(HWPX·HWP), TXT/LOG, CSV, Markdown(MD), JSON, XML</strong> 및 이미지)는 100% 사용자 기기 내부에서만 처리되며 외부 서버로 절대 업로드되지 않습니다.</li>
-      </ul>
-
-      <h2>2. 기기 내 파일 접근, 카메라 촬영 및 임시 파일 처리</h2>
-      <ul>
-        <li><strong>SAF 기반 사본 우선(Copy-First) 처리:</strong> 기본 문서 열기 및 결과 저장은 Android Storage Access Framework(<code>SAF</code>)를 통해 사용자가 직접 선택한 문서와 저장 위치에만 접근하며 원본 파일을 덮어쓰지 않고 새 사본으로 저장합니다.</li>
-        <li><strong>선택적 기기 전체 문서 라이브러리 접근(<code>MANAGE_EXTERNAL_STORAGE</code>):</strong> 사용자가 기기 내 문서 목록(다운로드·문서 폴더 등)을 앱 안에서 바로 탐색·분류하길 원해 직접 권한을 허용한 경우에만 로컬 저장소 문서를 오프라인으로 색인합니다. 권한을 허용하지 않아도 <code>SAF</code> 문서 선택기를 통해 모든 핵심 기능을 이용할 수 있으며, 스캔된 파일 목록이나 내용은 기기 밖으로 전송되지 않습니다.</li>
-        <li><strong>시스템 카메라 스캔 촬영:</strong> 문서 스캔 보정 기능은 별도의 카메라 런타임 권한을 요구하지 않고 Android 기본 시스템 카메라 인텐트와 앱 전용 <code>FileProvider</code>(<code>cacheDir/camera_scans</code>)만 사용하여 촬영 결과를 임시 영역에 저장합니다.</li>
-        <li><strong>임시 파일 자동 삭제:</strong> 모든 열람·스캔 보정·필기 주석·병합·분할·압축·서명·영구 마스킹·메타데이터 삭제·암호화·문서 변환·Diff 비교 작업은 앱 전용 임시 샌드박스에서 처리되며, 작업 완료·오류 발생 또는 앱 재시작 시 임시 파일이 자동 삭제됩니다(앱 내 프로·정보 탭에서 수동 캐시 정리도 지원).</li>
-        <li><strong>기기 전용 환경설정 저장(<code>allowBackup=false</code>):</strong> 화면 테마(라이트/다크), 최근 문서·북마크·고정 목록, 마지막 읽은 페이지/스크롤 위치, 상단 카테고리 탭 순서, 빠른 숏컷 프리셋, 즐겨찾기·최근 사용 도구, 필기 팔레트·자필 서명 프리셋, 로컬 문서 목록 색인 캐시 및 오프라인 프로 해금 캐시는 기기 내부 앱 전용 저장소에만 보관되며 클라우드 백업에서 제외됩니다.</li>
-        <li><strong>시크릿 읽기 모드:</strong> 시크릿 읽기 모드에서는 최근 문서 및 읽기 위치를 기록하지 않으며, 종료 즉시 해당 세션의 임시 캐시를 파기합니다.</li>
-      </ul>
-
-      <h2>3. 인앱 결제 처리 (Google Play Billing)</h2>
-      <p>
-        선택 사항인 프로 기능의 <strong>1회성 비소모성 해금 결제</strong>(정기 구독 없음) 및 구매 복원은 Google Play 결제 시스템(Google Play Billing Library)을 통해 처리됩니다.
-        결제 수단 정보 및 거래 내역은 Google LLC가 자체 개인정보처리방침에 따라 관리하며, 개발자는 사용자의 카드 번호 등 민감한 결제 정보를 열람하거나 저장하지 않습니다.
-      </p>
-
-      <h2>4. 아동의 개인정보 보호</h2>
-      <p>본 앱은 모든 연령대의 사용자로부터 어떠한 개인정보도 수집하지 않습니다.</p>
-
-      <h2>5. 개인정보처리방침 변경 및 문의처</h2>
-      <p>
-        관련 법령 또는 앱 정책 변경 시 본 페이지를 통해 사전 또는 즉시 공지합니다. 개인정보 보호 관련 문의는 아래 연락처로 문의해 주세요.<br />
-        <strong>개발자:</strong> GgoomDev<br />
-        <strong>이메일:</strong> <a href="mailto:ggoomdev@gmail.com">ggoomdev@gmail.com</a>
-      </p>
-    </article>
-
     <footer>© 2026 GgoomDev · OffDocs. All rights reserved.</footer>
   </main>
-
-  <script>
-    (function () {
-      var TITLES = { en: "Privacy Policy | OffDocs", ko: "개인정보처리방침 | OffDocs" };
-      var KEY = "offdocs_site_lang";
-      var buttons = document.querySelectorAll("[data-set-lang]");
-      function applyLang(lang, persist) {
-        var next = lang === "ko" ? "ko" : "en";
-        document.documentElement.setAttribute("data-lang", next);
-        document.documentElement.setAttribute("lang", next);
-        document.title = TITLES[next];
-        buttons.forEach(function (btn) {
-          var active = btn.getAttribute("data-set-lang") === next;
-          btn.classList.toggle("active", active);
-          btn.setAttribute("aria-pressed", active ? "true" : "false");
-        });
-        if (persist) {
-          try { localStorage.setItem(KEY, next); } catch (e) {}
-        }
-      }
-      var params = new URLSearchParams(window.location.search);
-      var fromUrl = params.get("lang") || (window.location.hash === "#ko" ? "ko" : (window.location.hash === "#en" ? "en" : ""));
-      var saved = "";
-      try { saved = localStorage.getItem(KEY) || ""; } catch (e) {}
-      applyLang(fromUrl || saved || "en", Boolean(fromUrl));
-      buttons.forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          applyLang(btn.getAttribute("data-set-lang"), true);
-        });
-      });
-    })();
-  </script>
+  <script src="./assets/i18n.js"></script>
 </body>
 </html>

@@ -16,41 +16,30 @@
       color-scheme: light dark;
       --bg: #F7F8FA;
       --surface: #FFFFFF;
-      --surface-variant: #F1F3F6;
       --text: #1A1D21;
       --muted: #5A6370;
       --primary: #2D5A88;
-      --on-primary: #FFFFFF;
-      --primary-container: #E7EFF7;
-      --on-primary-container: #1C3C5E;
       --border: #E2E6EC;
     }
     @media (prefers-color-scheme: dark) {
       :root {
         --bg: #131518;
         --surface: #1B1E23;
-        --surface-variant: #252931;
         --text: #E6E9EE;
         --muted: #9AA3B0;
         --primary: #7BA3CE;
-        --on-primary: #0E1F33;
-        --primary-container: #1D2836;
-        --on-primary-container: #EAF1FA;
         --border: #2D333D;
       }
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Noto Sans KR", "PingFang SC", "Hiragino Sans", sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.72;
       word-break: keep-all;
     }
-    html[data-lang="en"] [data-i18n="ko"] { display: none !important; }
-    html[data-lang="ko"] [data-i18n="en"] { display: none !important; }
-
     .container { max-width: 820px; margin: 0 auto; padding: 24px 20px 64px; }
     .topbar {
       display: flex;
@@ -63,29 +52,31 @@
     .nav { display: flex; flex-wrap: wrap; gap: 14px; font-size: 14px; font-weight: 600; }
     .nav a { color: var(--primary); text-decoration: none; }
     .nav a:hover { text-decoration: underline; }
-    .lang-toggle {
+    .lang-picker {
       display: inline-flex;
       align-items: center;
+      gap: 6px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 3px;
-      gap: 2px;
+      padding: 4px 12px 4px 10px;
+      color: var(--muted);
     }
-    .lang-btn {
-      appearance: none;
+    .lang-picker:focus-within { border-color: var(--primary); }
+    .lang-picker svg { width: 15px; height: 15px; flex-shrink: 0; color: var(--primary); }
+    .lang-picker select {
+      appearance: auto;
       border: 0;
       background: transparent;
-      color: var(--muted);
+      color: var(--text);
       font-family: inherit;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 600;
-      padding: 5px 13px;
-      border-radius: 999px;
       cursor: pointer;
+      outline: none;
+      padding: 2px 2px;
     }
-    .lang-btn:hover { color: var(--text); }
-    .lang-btn.active { background: var(--primary); color: var(--on-primary); }
+    .lang-picker select option { background: var(--surface); color: var(--text); }
     .brand-bar {
       display: flex;
       align-items: center;
@@ -129,145 +120,71 @@
     footer { text-align: center; font-size: 13px; color: var(--muted); margin-top: 28px; }
   </style>
 </head>
-<body>
+<body data-page="terms" data-asset-base="./assets">
   <main class="container">
     <div class="topbar">
       <div class="nav">
-        <a href="./index.html" data-i18n="en">← OffDocs</a>
-        <a href="./privacy.html" data-i18n="en">Privacy Policy</a>
-        <a href="../" data-i18n="en">GgoomDev Home</a>
-        <a href="./index.html" data-i18n="ko">← OffDocs</a>
-        <a href="./privacy.html" data-i18n="ko">개인정보처리방침</a>
-        <a href="../" data-i18n="ko">GgoomDev 홈</a>
+        <a href="./index.html" data-t="navApp">← OffDocs</a>
+        <a href="./privacy.html" data-t="navPrivacy">Privacy Policy</a>
+        <a href="../" data-t="navHome">GgoomDev Home</a>
       </div>
-      <div class="lang-toggle" role="group" aria-label="Language selector">
-        <button type="button" class="lang-btn active" data-set-lang="en" aria-pressed="true">English</button>
-        <button type="button" class="lang-btn" data-set-lang="ko" aria-pressed="false">한국어</button>
-      </div>
+      <label class="lang-picker" aria-label="Language">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M2 12h20"></path>
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+        </svg>
+        <select id="lang-select" aria-label="Select language">
+          <option value="en">English</option>
+        </select>
+      </label>
     </div>
 
     <div class="brand-bar">
       <img class="app-icon" src="./assets/app-icon.png" alt="OffDocs App Icon" width="48" height="48" />
-      <div data-i18n="en">
-        <div class="brand-title">OffDocs Terms of Service</div>
-        <p class="brand-sub">OffDocs (Offline PDF &amp; Docs) · by GgoomDev</p>
-      </div>
-      <div data-i18n="ko">
-        <div class="brand-title">OffDocs 서비스 이용약관</div>
+      <div>
+        <div class="brand-title" data-t="termsBrandTitle">OffDocs Terms of Service</div>
         <p class="brand-sub">OffDocs (Offline PDF &amp; Docs) · by GgoomDev</p>
       </div>
     </div>
 
-    <article class="card" id="en" lang="en" data-i18n="en">
-      <h1>Terms of Service</h1>
-      <div class="meta">App: OffDocs (Offline PDF &amp; Docs) | Developer: GgoomDev | Effective Date: December 26, 2026</div>
+    <article class="card">
+      <h1 data-t="termsH1">Terms of Service</h1>
+      <div class="meta" data-t="termsMeta">App: OffDocs (Offline PDF &amp; Docs) | Developer: GgoomDev | Effective Date: December 26, 2026</div>
 
-      <h2>1. Scope of Service</h2>
-      <p>
+      <h2 data-t="tH2_1">1. Scope of Service</h2>
+      <p data-t="t1_1">
         These Terms govern your use of the Android application "OffDocs" provided by GgoomDev.
         The app performs all document viewing across 10 formats (PDF, Word, Excel, PPT, HWP, TXT, CSV, Markdown, JSON, XML), document scan correction, PDF annotations, metadata inspection/scrubbing, organizing, merging, splitting, image/text extraction, format conversion, diff comparison, compression, signing/AcroForm filling, true redaction, watermarking, encryption, and A4/US Letter/N-up export locally on your device without external servers.
       </p>
 
-      <h2>2. Free Features &amp; One-Time Pro Unlock</h2>
+      <h2 data-t="tH2_2">2. Free Features &amp; One-Time Pro Unlock</h2>
       <ul>
-        <li>Core features (10-format offline viewer with up to 500% zoom, continuous/single-page swipe, margin crop, night invert, incognito reading, on-device document scanner, PDF annotations, light merge/split, page organizer, image/text/long-image export, page numbering, and free Office/HWP/Text/Data conversion &amp; utility tools) are free with no ads and no forced app watermarks.</li>
-        <li>Pro features (target-size compression, A4/US Letter/margin/DPI &amp; N-up/Handout export, ID card A4 combine, signature/stamp presets &amp; AcroForm filling, true redaction, metadata scrubbing across PDF/DOCX/XLSX/HWPX, batch watermark/encryption, 5-format Diff comparison, DOCX find-and-replace, XLSX sheet merge/split, PPTX shrink, HWPX-to-DOCX/MD conversion, advanced log/CSV/JSON/XML filters, and Markdown inline editor) are unlocked via a <strong>one-time non-consumable in-app purchase</strong> with no recurring subscriptions.</li>
-        <li>Purchases can be restored on reinstalled or new Android devices signed in with the same Google account via the in-app "Restore Purchases" option.</li>
+        <li data-th="t2_1">Core features (10-format offline viewer with up to 500% zoom, continuous/single-page swipe, margin crop, night invert, incognito reading, on-device document scanner, PDF annotations, light merge/split, page organizer, image/text/long-image export, page numbering, and free Office/HWP/Text/Data utilities) are free with no ads and no forced watermarks.</li>
+        <li data-th="t2_2">Pro features (target-size compression, A4/US Letter/margin/DPI &amp; N-up/Handout export, ID card A4 combine, signature/stamp presets &amp; AcroForm filling, true redaction, metadata scrubbing across PDF/DOCX/XLSX/HWPX, batch watermark/encryption, 5-format Diff comparison, DOCX find-and-replace, XLSX sheet merge/split, PPTX shrink, HWPX-to-DOCX/MD conversion, advanced log/CSV/JSON/XML filters, and Markdown inline editor) are unlocked via a <strong>one-time non-consumable in-app purchase</strong> with no recurring subscriptions.</li>
+        <li data-th="t2_3">Purchases can be restored on reinstalled or new Android devices signed in with the same Google account via the in-app "Restore Purchases" option.</li>
       </ul>
 
-      <h2>3. Refunds</h2>
-      <p>
+      <h2 data-t="tH2_3">3. Refunds</h2>
+      <p data-t="t3_1">
         All purchases and refunds are processed by Google Play in accordance with Google Play's refund policies and applicable consumer protection laws (including EU/UK statutory rights where applicable). Refunded purchases revoke Pro access upon Play Store sync.
       </p>
 
-      <h2>4. User Responsibility &amp; Disclaimer</h2>
+      <h2 data-t="tH2_4">4. User Responsibility &amp; Disclaimer</h2>
       <ul>
-        <li>Although the app saves outputs as copies to preserve originals, you are responsible for maintaining backups of critical files and remembering any PDF passwords you set (passwords are never stored on any server and cannot be recovered by the developer).</li>
-        <li>To the maximum extent permitted by applicable law, the app is provided "as is" without warranties of any kind.</li>
+        <li data-th="t4_1">Although the app saves outputs as copies to preserve originals, you are responsible for maintaining backups of critical files and remembering any PDF passwords you set (passwords are never stored on any server and cannot be recovered by the developer).</li>
+        <li data-th="t4_2">To the maximum extent permitted by applicable law, the app is provided "as is" without warranties of any kind.</li>
       </ul>
 
-      <h2>5. Contact</h2>
-      <p>
+      <h2 data-t="tH2_5">5. Contact</h2>
+      <p data-th="t5_1">
         <strong>Developer:</strong> GgoomDev<br />
         <strong>Email:</strong> <a href="mailto:ggoomdev@gmail.com">ggoomdev@gmail.com</a>
       </p>
     </article>
 
-    <article class="card" id="ko" lang="ko" data-i18n="ko">
-      <h1>서비스 이용약관</h1>
-      <div class="meta">앱 이름: OffDocs | 개발자: GgoomDev | 최종 갱신 및 시행일: 2026년 12월 26일</div>
-
-      <h2>1. 목적 및 서비스 내용</h2>
-      <p>
-        본 약관은 GgoomDev(이하 "개발자")가 제공하는 Android 애플리케이션 「OffDocs」(이하 "앱")의 이용 조건 및 절차를 규정합니다.
-        본 앱은 인터넷 연결 없이 기기 내부에서 PDF·Word·Excel·PPT·HWP·TXT·CSV·Markdown·JSON·XML 10개 포맷의 문서 열람, 문서 스캔 보정, PDF 필기 주석, 메타데이터 확인·삭제, 병합·분할·페이지 정리, 이미지·텍스트 추출, 포맷 변환, Diff 문서 비교, 압축, 서명·양식 채우기, 영구 마스킹, 워터마크, 암호화, A4/US Letter 및 N-up 모아찍기 출력 기능을 제공합니다.
-      </p>
-
-      <h2>2. 무료 기능 및 1회성 유료 해금 (인앱결제)</h2>
-      <ul>
-        <li>기본 기능(10개 포맷 오프라인 뷰어·최대 500% 확대/축소·한 페이지/연속 보기·여백 자르기·야간 반전·시크릿 읽기, 온디바이스 문서 스캔 보정, PDF 주석, 메타데이터 확인, PDF 병합/분할/페이지 정리/이미지·텍스트·긴 이미지 추출/페이지 번호, 오피스·HWP·텍스트·데이터 무료 변환·추출·통계 도구)은 광고 및 강제 워터마크 없이 무료로 제공됩니다.</li>
-        <li>프로 기능(용량 맞춤 압축, A4/US Letter·여백·DPI 규격 출력, PDF N-up 모아찍기 및 PPT 유인물 PDF, 신분증·통장 A4 합치기, 서명·도장 프리셋 및 AcroForm 양식 채우기, 영구 마스킹, PDF/DOCX/XLSX/HWPX 메타데이터 삭제, 일괄 워터마크/암호화, 5개 포맷 Diff 문서 비교, DOCX 찾아 바꾸기, XLSX 시트 합치기/분리, PPTX 용량 줄이기, HWPX→DOCX/MD 변환, 로그·CSV·JSON·XML 고급 필터 및 Markdown 인라인 편집기 등)은 <strong>1회성 비소모성 인앱 상품</strong> 구매를 통해 영구 해금되며 정기 구독 요금은 청구되지 않습니다.</li>
-        <li>동일한 Google 계정으로 앱을 재설치하거나 기기를 변경한 경우 앱 내 <strong>구매 복원</strong> 기능을 통해 추가 결제 없이 프로 기능을 복원할 수 있습니다.</li>
-      </ul>
-
-      <h2>3. 청약철회 및 환불</h2>
-      <p>
-        모든 결제는 Google Play를 통해 이루어지며, 환불 및 청약철회는 Google Play 환불 정책 및 대한민국 전자상거래법·EU 소비자보호법 등 관련 법령을 따릅니다.
-        환불이 승인된 경우 Google Play 결제 상태 동기화에 따라 프로 기능 해금이 회수됩니다.
-      </p>
-
-      <h2>4. 원본 보존 및 사용자의 책임</h2>
-      <ul>
-        <li>앱은 원본 문서를 덮어쓰지 않고 사본으로 저장하도록 설계되었으나, 중요 문서의 사전 백업 및 암호화 설정 비밀번호 보관 책임은 사용자에게 있습니다.</li>
-        <li>앱은 비밀번호를 별도 서버에 저장하지 않으므로, 사용자가 설정한 PDF 암호를 분실한 경우 개발자가 복구해 드릴 수 없습니다.</li>
-        <li>사용자는 저작권 등 제3자의 권리를 침해하거나 불법적인 목적으로 앱을 사용해서는 안 됩니다.</li>
-      </ul>
-
-      <h2>5. 면책 및 보증 제한</h2>
-      <p>
-        본 앱은 "있는 그대로(AS-IS)" 제공됩니다. 관련 법령이 허용하는 범위 내에서, 기기 저장공간 부족, 손상된 원본 PDF 구조, 타사 뷰어 호환성 차이 등으로 발생하는 간접적·부수적 손해에 대해 개발자는 책임을 지지 않습니다.
-      </p>
-
-      <h2>6. 문의처</h2>
-      <p>
-        <strong>개발자:</strong> GgoomDev<br />
-        <strong>이메일:</strong> <a href="mailto:ggoomdev@gmail.com">ggoomdev@gmail.com</a>
-      </p>
-    </article>
-
     <footer>© 2026 GgoomDev · OffDocs. All rights reserved.</footer>
   </main>
-
-  <script>
-    (function () {
-      var TITLES = { en: "Terms of Service | OffDocs", ko: "서비스 이용약관 | OffDocs" };
-      var KEY = "offdocs_site_lang";
-      var buttons = document.querySelectorAll("[data-set-lang]");
-      function applyLang(lang, persist) {
-        var next = lang === "ko" ? "ko" : "en";
-        document.documentElement.setAttribute("data-lang", next);
-        document.documentElement.setAttribute("lang", next);
-        document.title = TITLES[next];
-        buttons.forEach(function (btn) {
-          var active = btn.getAttribute("data-set-lang") === next;
-          btn.classList.toggle("active", active);
-          btn.setAttribute("aria-pressed", active ? "true" : "false");
-        });
-        if (persist) {
-          try { localStorage.setItem(KEY, next); } catch (e) {}
-        }
-      }
-      var params = new URLSearchParams(window.location.search);
-      var fromUrl = params.get("lang") || (window.location.hash === "#ko" ? "ko" : (window.location.hash === "#en" ? "en" : ""));
-      var saved = "";
-      try { saved = localStorage.getItem(KEY) || ""; } catch (e) {}
-      applyLang(fromUrl || saved || "en", Boolean(fromUrl));
-      buttons.forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          applyLang(btn.getAttribute("data-set-lang"), true);
-        });
-      });
-    })();
-  </script>
+  <script src="./assets/i18n.js"></script>
 </body>
 </html>
