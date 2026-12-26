@@ -3,27 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>오프라인 PDF·스캔·규격 툴킷 | GgoomDev</title>
+  <meta name="theme-color" content="#F7F8FA" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#131518" media="(prefers-color-scheme: dark)" />
+  <title>OffDocs | GgoomDev</title>
   <style>
     :root {
       color-scheme: light dark;
-      --bg: #f4f6f5;
-      --surface: #ffffff;
-      --text: #141c18;
-      --muted: #4b5a53;
-      --primary: #0f5132;
-      --badge-bg: #d6f0e3;
-      --border: #dfe5e2;
+      --bg: #F7F8FA;
+      --surface: #FFFFFF;
+      --text: #1A1D21;
+      --muted: #5A6370;
+      --primary: #2D5A88;
+      --on-primary: #FFFFFF;
+      --primary-container: #E7EFF7;
+      --on-primary-container: #1C3C5E;
+      --border: #E2E6EC;
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #0e1412;
-        --surface: #151e1b;
-        --text: #e6efea;
-        --muted: #a6b7b0;
-        --primary: #6ad6a4;
-        --badge-bg: #144530;
-        --border: #26342f;
+        --bg: #131518;
+        --surface: #1B1E23;
+        --text: #E6E9EE;
+        --muted: #9AA3B0;
+        --primary: #7BA3CE;
+        --on-primary: #0E1F33;
+        --primary-container: #1D2836;
+        --on-primary-container: #EAF1FA;
+        --border: #2D333D;
       }
     }
     * { box-sizing: border-box; }
@@ -32,34 +38,37 @@
       font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.65;
+      line-height: 1.68;
+      word-break: keep-all;
     }
-    .container { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
+    .container { max-width: 780px; margin: 0 auto; padding: 32px 20px 64px; }
     .nav { margin-bottom: 16px; font-size: 14px; }
     .nav a { color: var(--primary); text-decoration: none; font-weight: 600; }
+    .nav a:hover { text-decoration: underline; }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 24px;
+      border-radius: 20px;
+      padding: 26px;
       margin-bottom: 18px;
     }
     .badge {
       display: inline-block;
-      background: var(--badge-bg);
-      color: var(--primary);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
       font-weight: 600;
-      font-size: 13px;
+      font-size: 12.5px;
       padding: 4px 12px;
       border-radius: 999px;
       margin-bottom: 12px;
     }
-    h1 { margin: 0 0 8px; font-size: 26px; }
+    h1 { margin: 0 0 8px; font-size: 26px; letter-spacing: -0.02em; }
     h2 { margin: 0 0 12px; font-size: 18px; color: var(--primary); }
     p { margin: 0 0 12px; color: var(--muted); }
     ul { margin: 0; padding-left: 20px; color: var(--muted); }
-    li { margin-bottom: 6px; }
-    .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    li { margin-bottom: 7px; }
+    li strong, p strong { color: var(--text); }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
     a.btn {
       display: inline-block;
       text-decoration: none;
@@ -73,11 +82,8 @@
     }
     a.btn.primary {
       background: var(--primary);
-      color: #ffffff;
+      color: var(--on-primary);
       border-color: var(--primary);
-    }
-    @media (prefers-color-scheme: dark) {
-      a.btn.primary { color: #06291a; }
     }
     footer { text-align: center; font-size: 13px; color: var(--muted); margin-top: 28px; }
   </style>
@@ -88,10 +94,10 @@
 
     <section class="card">
       <span class="badge">100% Offline · Zero Ads · Zero Subscriptions</span>
-      <h1>오프라인 PDF·스캔·규격 툴킷</h1>
-      <p><strong>Offline PDF &amp; Scan Toolkit</strong> — by <strong>GgoomDev</strong></p>
+      <h1>OffDocs</h1>
+      <p><strong>OffDocs: Offline PDF &amp; Docs</strong> — by <strong>GgoomDev</strong></p>
       <p>
-        서버·계정·클라우드·광고·구독 없이 기기 내부에서만 안전하게 동작하는 Android PDF 유틸리티입니다.
+        서버·계정·클라우드·광고·구독 없이 기기 내부에서만 안전하게 동작하는 Android 10개 포맷 오프라인 문서 리더 &amp; 툴킷입니다.
         모든 작업은 임시 샌드박스에서 검증 후 새 사본으로 저장되어 원본 문서를 절대 훼손하지 않습니다.
       </p>
       <div class="links">
@@ -103,8 +109,8 @@
     <section class="card">
       <h2>핵심 기능 / Key Features</h2>
       <ul>
-        <li><strong>무료 기능 (Free Forever, No Watermarks):</strong> PDF 뷰어(핀치 줌·야간 반전·본문 검색·텍스트 읽기 모드·이어보기), 메타데이터 확인, 소량 병합/분할, 개별 페이지 정리(90° 회전·순서 변경·삭제·Undo/Redo)</li>
-        <li><strong>프로 1회성 해금 (One-Time Non-Consumable Unlock, ₩4,900):</strong> 용량 맞춤 압축, A4·여백·DPI 규격 출력(PDF 및 스캔 이미지), 한글/영문·날짜 스탬프 일괄 워터마크, 128-bit 일괄 암호화, 무제한 페이지 병합/분할</li>
+        <li><strong>무료 기능 (Free Forever, No Watermarks):</strong> PDF·Word·Excel·PPT·HWP·TXT·CSV·MD·JSON·XML 10개 포맷 오프라인 뷰어(최대 500% 확대·연속/한 페이지 좌우 스와이프·야간 반전·여백 자르기·시크릿 읽기), 문서 스캔 보정, PDF 필기 주석, 병합/분할/페이지 정리/이미지·텍스트 추출 및 34종 무료 문서 도구</li>
+        <li><strong>프로 1회성 해금 (One-Time Non-Consumable Unlock, ₩4,900):</strong> 용량 맞춤 압축, A4·여백·DPI 규격 출력 및 N-up/유인물 PDF, 신분증 A4 합치기, 서명·도장·양식 채우기, 영구 마스킹, 메타데이터 삭제, 일괄 워터마크/암호화, 5개 포맷 Diff 문서 비교 등 28종 PRO 도구 영구 해금</li>
       </ul>
     </section>
 

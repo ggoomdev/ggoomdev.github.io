@@ -3,25 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>서비스 약관 (Terms of Service) | 오프라인 PDF 툴킷</title>
+  <meta name="theme-color" content="#F7F8FA" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#131518" media="(prefers-color-scheme: dark)" />
+  <title>서비스 약관 (Terms of Service) | OffDocs</title>
   <style>
     :root {
       color-scheme: light dark;
-      --bg: #f4f6f5;
-      --surface: #ffffff;
-      --text: #141c18;
-      --muted: #4b5a53;
-      --primary: #0f5132;
-      --border: #dfe5e2;
+      --bg: #F7F8FA;
+      --surface: #FFFFFF;
+      --surface-variant: #F1F3F6;
+      --text: #1A1D21;
+      --muted: #5A6370;
+      --primary: #2D5A88;
+      --primary-container: #E7EFF7;
+      --on-primary-container: #1C3C5E;
+      --border: #E2E6EC;
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #0e1412;
-        --surface: #151e1b;
-        --text: #e6efea;
-        --muted: #a6b7b0;
-        --primary: #6ad6a4;
-        --border: #26342f;
+        --bg: #131518;
+        --surface: #1B1E23;
+        --surface-variant: #252931;
+        --text: #E6E9EE;
+        --muted: #9AA3B0;
+        --primary: #7BA3CE;
+        --primary-container: #1D2836;
+        --on-primary-container: #EAF1FA;
+        --border: #2D333D;
       }
     }
     * { box-sizing: border-box; }
@@ -30,46 +38,59 @@
       font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.7;
+      line-height: 1.72;
+      word-break: keep-all;
     }
-    .container { max-width: 800px; margin: 0 auto; padding: 32px 20px 64px; }
+    .container { max-width: 820px; margin: 0 auto; padding: 28px 20px 64px; }
+    .nav { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 18px; font-size: 14px; font-weight: 600; }
+    .nav a { color: var(--primary); text-decoration: none; }
+    .nav a:hover { text-decoration: underline; }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 26px;
+      border-radius: 20px;
+      padding: 28px 26px;
       margin-bottom: 20px;
     }
-    h1 { margin: 0 0 6px; font-size: 24px; }
-    h2 { margin: 22px 0 8px; font-size: 17px; color: var(--primary); }
-    p, li { color: var(--muted); font-size: 15px; }
+    h1 { margin: 0 0 6px; font-size: 22px; letter-spacing: -0.01em; }
+    h2 {
+      margin: 24px 0 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 16.5px;
+      color: var(--primary);
+    }
+    p, li { color: var(--muted); font-size: 14.8px; }
+    li strong, p strong { color: var(--text); }
     ul { padding-left: 20px; }
-    .meta { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+    li { margin-bottom: 7px; }
+    .meta { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
     a { color: var(--primary); }
-    .nav { display: flex; gap: 14px; margin-bottom: 16px; font-size: 14px; }
+    footer { text-align: center; font-size: 13px; color: var(--muted); margin-top: 28px; }
   </style>
 </head>
 <body>
   <main class="container">
     <div class="nav">
-      <a href="./index.html">← 오프라인 PDF 툴킷</a>
+      <a href="./index.html">← OffDocs</a>
+      <a href="./privacy.html">개인정보처리방침</a>
       <a href="../">GgoomDev 홈</a>
     </div>
 
     <article class="card">
       <h1>서비스 이용약관 (한국어)</h1>
-      <div class="meta">앱 이름: 오프라인 PDF·스캔·규격 툴킷 | 개발자: GgoomDev | 시행일: 2026년 12월 24일</div>
+      <div class="meta">앱 이름: OffDocs | 개발자: GgoomDev | 최종 갱신 및 시행일: 2026년 12월 26일</div>
 
       <h2>1. 목적 및 서비스 내용</h2>
       <p>
-        본 약관은 GgoomDev(이하 "개발자")가 제공하는 Android 애플리케이션 「오프라인 PDF·스캔·규격 툴킷」(이하 "앱")의 이용 조건 및 절차를 규정합니다.
-        본 앱은 인터넷 연결 없이 기기 내부에서 PDF 열람, 메타데이터 확인, 병합·분할·페이지 정리, 압축, 워터마크, 암호화, A4 규격 출력 기능을 제공합니다.
+        본 약관은 GgoomDev(이하 "개발자")가 제공하는 Android 애플리케이션 「OffDocs」(이하 "앱")의 이용 조건 및 절차를 규정합니다.
+        본 앱은 인터넷 연결 없이 기기 내부에서 PDF·Word·Excel·PPT·HWP·TXT·CSV·Markdown·JSON·XML 10개 포맷의 문서 열람, 문서 스캔 보정, PDF 필기 주석, 메타데이터 확인·삭제, 병합·분할·페이지 정리, 이미지·텍스트 추출, 포맷 변환, Diff 문서 비교, 압축, 서명·양식 채우기, 영구 마스킹, 워터마크, 암호화, A4/US Letter 및 N-up 모아찍기 출력 기능을 제공합니다.
       </p>
 
       <h2>2. 무료 기능 및 1회성 유료 해금 (인앱결제)</h2>
       <ul>
-        <li>기본 기능(PDF 뷰어, 메타데이터 확인, 소량 병합/분할, 페이지 정리)은 광고 및 강제 워터마크 없이 무료로 제공됩니다.</li>
-        <li>프로 기능(용량 맞춤 압축, A4·여백·DPI 규격 출력, 일괄 워터마크/암호화, 대용량 무제한 병합/분할)은 <strong>1회성 비소모성 인앱 상품</strong> 구매를 통해 영구 해금되며 정기 구독 요금은 청구되지 않습니다.</li>
+        <li>기본 기능(10개 포맷 오프라인 뷰어·확대/축소·한 페이지/연속 보기·여백 자르기·야간 반전·시크릿 읽기, 온디바이스 문서 스캔 보정, PDF 주석, 메타데이터 확인, PDF 병합/분할/페이지 정리/이미지·텍스트·긴 이미지 추출/페이지 번호, 오피스·HWP·텍스트·데이터 무료 변환·추출·통계 도구)은 광고 및 강제 워터마크 없이 무료로 제공됩니다.</li>
+        <li>프로 기능(용량 맞춤 압축, A4/US Letter·여백·DPI 규격 출력, PDF N-up 모아찍기 및 PPT 유인물 PDF, 신분증·통장 A4 합치기, 서명·도장 프리셋 및 AcroForm 양식 채우기, 영구 마스킹, PDF/DOCX/XLSX/HWPX 메타데이터 삭제, 일괄 워터마크/암호화, 5개 포맷 Diff 문서 비교, DOCX 찾아 바꾸기, XLSX 시트 합치기/분리, PPTX 용량 줄이기, HWPX→DOCX/MD 변환, 로그·CSV·JSON·XML 고급 필터 및 Markdown 인라인 편집기 등)은 <strong>1회성 비소모성 인앱 상품</strong> 구매를 통해 영구 해금되며 정기 구독 요금은 청구되지 않습니다.</li>
         <li>동일한 Google 계정으로 앱을 재설치하거나 기기를 변경한 경우 앱 내 <strong>구매 복원</strong> 기능을 통해 추가 결제 없이 프로 기능을 복원할 수 있습니다.</li>
       </ul>
 
@@ -88,7 +109,7 @@
 
       <h2>5. 면책 및 보증 제한</h2>
       <p>
-        본 앱은 "있는 그대로(AS-IS)" 제공됩니다. 관련 법령이 허용하는 범위 내에서, 기기 저장공간 부족, 손상된 원본 PDF 구조, 타사 뷰어 호환성 차이 등으로 발생하는 간접적·부수적 손해에 대해 개발자는 책임을 지지 않습니다.
+        본 앱은 "있는 그대로(AS-IS)" 제공됩니다. 관련 법령이 허용하는 범위 내에서, 기기 저장공간 부족, 손상된 원본 문서 구조, 타사 뷰어 호환성 차이 등으로 발생하는 간접적·부수적 손해에 대해 개발자는 책임을 지지 않습니다.
       </p>
 
       <h2>6. 문의처</h2>
@@ -100,18 +121,18 @@
 
     <article class="card" lang="en">
       <h1>Terms of Service (English)</h1>
-      <div class="meta">App: Offline PDF &amp; Scan Toolkit | Developer: GgoomDev | Effective Date: December 24, 2026</div>
+      <div class="meta">App: OffDocs (Offline PDF &amp; Docs) | Developer: GgoomDev | Effective Date: December 26, 2026</div>
 
       <h2>1. Scope of Service</h2>
       <p>
-        These Terms govern your use of the Android application "Offline PDF &amp; Scan Toolkit" provided by GgoomDev.
-        The app performs all PDF viewing, metadata inspection, organizing, merging, splitting, compression, watermarking, encryption, and A4 export locally on your device without external servers.
+        These Terms govern your use of the Android application "OffDocs" provided by GgoomDev.
+        The app performs all document viewing across 10 formats (PDF, Word, Excel, PPT, HWP, TXT, CSV, Markdown, JSON, XML), document scan correction, PDF annotations, metadata inspection/scrubbing, organizing, merging, splitting, image/text extraction, format conversion, diff comparison, compression, signing/AcroForm filling, true redaction, watermarking, encryption, and A4/US Letter/N-up export locally on your device without external servers.
       </p>
 
       <h2>2. Free Features &amp; One-Time Pro Unlock</h2>
       <ul>
-        <li>Core features (PDF viewer, metadata inspector, light merge/split, page organizer) are free with no ads and no forced app watermarks.</li>
-        <li>Pro features (target-size compression, A4/margin/DPI export, batch watermark/encryption, unlimited merge/split) are unlocked via a <strong>one-time non-consumable in-app purchase</strong> with no recurring subscriptions.</li>
+        <li>Core features (10-format offline viewer with zoom, continuous/single-page swipe, margin crop, night invert, incognito reading, on-device document scanner, PDF annotations, light merge/split, page organizer, image/text/long-image export, page numbering, and free Office/HWP/Text/Data conversion &amp; utility tools) are free with no ads and no forced app watermarks.</li>
+        <li>Pro features (target-size compression, A4/US Letter/margin/DPI &amp; N-up/Handout export, ID card A4 combine, signature/stamp presets &amp; AcroForm filling, true redaction, metadata scrubbing across PDF/DOCX/XLSX/HWPX, batch watermark/encryption, 5-format Diff comparison, DOCX find-and-replace, XLSX sheet merge/split, PPTX shrink, HWPX-to-DOCX/MD conversion, advanced log/CSV/JSON/XML filters, and Markdown inline editor) are unlocked via a <strong>one-time non-consumable in-app purchase</strong> with no recurring subscriptions.</li>
         <li>Purchases can be restored on reinstalled or new Android devices signed in with the same Google account via the in-app "Restore Purchases" option.</li>
       </ul>
 
@@ -132,6 +153,8 @@
         <strong>Email:</strong> <a href="mailto:ggoomdev@gmail.com">ggoomdev@gmail.com</a>
       </p>
     </article>
+
+    <footer>© 2026 GgoomDev · OffDocs. All rights reserved.</footer>
   </main>
 </body>
 </html>
