@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en" data-lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,8 +7,8 @@
   <meta name="theme-color" content="#131518" media="(prefers-color-scheme: dark)" />
   <link rel="icon" type="image/png" href="./assets/app-icon.png" />
   <link rel="apple-touch-icon" href="./assets/app-icon.png" />
-  <meta property="og:title" content="OffDocs — 100% 오프라인 문서 리더 & 툴킷 | GgoomDev" />
-  <meta property="og:description" content="서버·광고·구독 없이 PDF·Word·Excel·PPT·HWP·TXT·CSV·MD·JSON·XML 10개 포맷 열람 및 62종 오프라인 도구 제공" />
+  <meta property="og:title" content="OffDocs — 100% Offline Document Reader & Toolkit | GgoomDev" />
+  <meta property="og:description" content="Private on-device viewer and 62-tool offline toolkit for PDF, Word, Excel, PPT, HWP, TXT, CSV, MD, JSON & XML." />
   <meta property="og:image" content="https://ggoomdev.github.io/pdf-toolkit/assets/feature-graphic.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <title>OffDocs | GgoomDev</title>
@@ -41,16 +41,50 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.68;
       word-break: keep-all;
     }
-    .container { max-width: 780px; margin: 0 auto; padding: 32px 20px 64px; }
-    .nav { margin-bottom: 16px; font-size: 14px; }
+    html[data-lang="en"] [data-i18n="ko"] { display: none !important; }
+    html[data-lang="ko"] [data-i18n="en"] { display: none !important; }
+
+    .container { max-width: 780px; margin: 0 auto; padding: 24px 20px 64px; }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .nav { font-size: 14px; }
     .nav a { color: var(--primary); text-decoration: none; font-weight: 600; }
     .nav a:hover { text-decoration: underline; }
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .lang-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-btn:hover { color: var(--text); }
+    .lang-btn.active { background: var(--primary); color: var(--on-primary); }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -90,9 +124,9 @@
       font-size: 12.5px;
       padding: 4px 12px;
       border-radius: 999px;
-      margin-bottom: 12px;
+      margin-bottom: 6px;
     }
-    h1 { margin: 0 0 8px; font-size: 26px; letter-spacing: -0.02em; }
+    h1 { margin: 0; font-size: 26px; letter-spacing: -0.02em; }
     h2 { margin: 0 0 12px; font-size: 18px; color: var(--primary); }
     p { margin: 0 0 12px; color: var(--muted); }
     ul { margin: 0; padding-left: 20px; color: var(--muted); }
@@ -120,56 +154,129 @@
 </head>
 <body>
   <main class="container">
-    <div class="nav"><a href="../">← GgoomDev 스튜디오 홈</a></div>
+    <div class="topbar">
+      <div class="nav">
+        <a href="../" data-i18n="en">← GgoomDev Studio Home</a>
+        <a href="../" data-i18n="ko">← GgoomDev 스튜디오 홈</a>
+      </div>
+      <div class="lang-toggle" role="group" aria-label="Language selector">
+        <button type="button" class="lang-btn active" data-set-lang="en" aria-pressed="true">English</button>
+        <button type="button" class="lang-btn" data-set-lang="ko" aria-pressed="false">한국어</button>
+      </div>
+    </div>
 
     <section class="card">
       <img
         class="feature-banner"
+        data-i18n="en"
         src="./assets/feature-graphic.png"
+        alt="OffDocs — 100% Offline Document Reader & 62-Tool Toolkit"
+        width="1024"
+        height="500"
+      />
+      <img
+        class="feature-banner"
+        data-i18n="ko"
+        src="./assets/feature-graphic-ko.png"
         alt="OffDocs — 100% 오프라인 문서 리더 · 62종 PDF·오피스 툴킷"
         width="1024"
         height="500"
       />
       <div class="brand-row">
-        <img
-          class="app-icon"
-          src="./assets/app-icon.png"
-          alt="OffDocs 앱 아이콘"
-          width="58"
-          height="58"
-        />
+        <img class="app-icon" src="./assets/app-icon.png" alt="OffDocs App Icon" width="58" height="58" />
         <div>
-          <span class="badge" style="margin-bottom: 6px;">100% Offline · Zero Ads · Zero Subscriptions</span>
-          <h1 style="margin: 0;">OffDocs</h1>
+          <span class="badge" data-i18n="en">100% Offline · Zero Ads · Zero Subscriptions</span>
+          <span class="badge" data-i18n="ko">100% 오프라인 · 무광고 · 구독 없음</span>
+          <h1>OffDocs</h1>
         </div>
       </div>
-      <p><strong>OffDocs: Offline PDF &amp; Docs</strong> — by <strong>GgoomDev</strong></p>
-      <p>
-        서버·계정·클라우드·광고·구독 없이 기기 내부에서만 안전하게 동작하는 Android 10개 포맷 오프라인 문서 리더 &amp; 툴킷입니다.
-        모든 작업은 임시 샌드박스에서 검증 후 새 사본으로 저장되어 원본 문서를 절대 훼손하지 않습니다.
-      </p>
-      <div class="links">
-        <a class="btn primary" href="./privacy.html">개인정보처리방침 (Privacy Policy)</a>
-        <a class="btn" href="./terms.html">서비스 약관 (Terms of Service)</a>
+
+      <div data-i18n="en">
+        <p><strong>OffDocs: Offline PDF &amp; Docs</strong> — by <strong>GgoomDev</strong></p>
+        <p>
+          A fast, privacy-first Android document reader and 62-tool offline toolkit across 10 formats — with zero servers, zero accounts, zero ads, and zero subscriptions.
+          Every operation runs inside an isolated local sandbox and saves to a new copy so your original files are never modified.
+        </p>
+        <div class="links">
+          <a class="btn primary" href="./privacy.html">Privacy Policy</a>
+          <a class="btn" href="./terms.html">Terms of Service</a>
+        </div>
+      </div>
+
+      <div data-i18n="ko">
+        <p><strong>OffDocs: Offline PDF &amp; Docs</strong> — by <strong>GgoomDev</strong></p>
+        <p>
+          서버·계정·클라우드·광고·구독 없이 기기 내부에서만 안전하게 동작하는 Android 10개 포맷 오프라인 문서 리더 &amp; 툴킷입니다.
+          모든 작업은 임시 샌드박스에서 검증 후 새 사본으로 저장되어 원본 문서를 절대 훼손하지 않습니다.
+        </p>
+        <div class="links">
+          <a class="btn primary" href="./privacy.html">개인정보처리방침</a>
+          <a class="btn" href="./terms.html">서비스 약관</a>
+        </div>
       </div>
     </section>
 
-    <section class="card">
-      <h2>핵심 기능 / Key Features</h2>
+    <section class="card" data-i18n="en">
+      <h2>Key Features</h2>
       <ul>
-        <li><strong>무료 기능 (Free Forever, No Watermarks):</strong> PDF·Word·Excel·PPT·HWP·TXT·CSV·MD·JSON·XML 10개 포맷 오프라인 뷰어(최대 500% 확대·연속/한 페이지 좌우 스와이프·야간 반전·여백 자르기·시크릿 읽기), 문서 스캔 보정, PDF 필기 주석, 병합/분할/페이지 정리/이미지·텍스트 추출 및 34종 무료 문서 도구</li>
-        <li><strong>프로 1회성 해금 (One-Time Non-Consumable Unlock, ₩4,900):</strong> 용량 맞춤 압축, A4·여백·DPI 규격 출력 및 N-up/유인물 PDF, 신분증 A4 합치기, 서명·도장·양식 채우기, 영구 마스킹, 메타데이터 삭제, 일괄 워터마크/암호화, 5개 포맷 Diff 문서 비교 등 28종 PRO 도구 영구 해금</li>
+        <li><strong>Free Forever (No Ads, No Watermarks):</strong> 10-format offline reader (PDF, Word, Excel, PPT, HWP, TXT, CSV, MD, JSON, XML) with up to 500% zoom, continuous/single-page horizontal swipe, margin crop, night invert, incognito reading, on-device document scanner, PDF annotations, and 34 free document utilities.</li>
+        <li><strong>One-Time Pro Unlock ($3.99 / ₩4,900, No Subscription):</strong> Target-size PDF compression, A4/US Letter/DPI &amp; N-up/Handout export, ID card A4 combine, signature/stamp &amp; AcroForm fill, true redaction, metadata scrubbing, batch watermark/encryption, 5-format Diff compare, and all 28 Pro tools unlocked permanently.</li>
       </ul>
     </section>
 
-    <section class="card">
-      <h2>고객 지원 / Support</h2>
-      <p>문의 및 구매 복원 지원은 아래 이메일로 연락해 주세요.</p>
+    <section class="card" data-i18n="ko">
+      <h2>핵심 기능</h2>
+      <ul>
+        <li><strong>무료 기본 기능 (무광고 · 강제 워터마크 없음):</strong> PDF·Word·Excel·PPT·HWP·TXT·CSV·MD·JSON·XML 10개 포맷 오프라인 뷰어(최대 500% 확대·연속/한 페이지 좌우 스와이프·야간 반전·여백 자르기·시크릿 읽기), 문서 스캔 보정, PDF 필기 주석, 병합/분할/페이지 정리/이미지·텍스트 추출 등 34종 무료 문서 도구</li>
+        <li><strong>프로 1회성 영구 해금 (₩4,900 · 구독 없음):</strong> 용량 맞춤 압축, A4·여백·DPI 규격 출력 및 N-up/유인물 PDF, 신분증 A4 합치기, 서명·도장·양식 채우기, 영구 마스킹, 메타데이터 삭제, 일괄 워터마크/암호화, 5개 포맷 Diff 문서 비교 등 28종 PRO 도구 영구 해금</li>
+      </ul>
+    </section>
+
+    <section class="card" data-i18n="en">
+      <h2>Support</h2>
+      <p>For questions, bug reports, or purchase restoration help, please contact us by email.</p>
       <p><strong>Developer:</strong> GgoomDev<br />
          <strong>Email:</strong> <a href="mailto:ggoomdev@gmail.com" style="color: var(--primary);">ggoomdev@gmail.com</a></p>
     </section>
 
+    <section class="card" data-i18n="ko">
+      <h2>고객 지원</h2>
+      <p>문의, 오류 제보 및 구매 복원 지원은 아래 이메일로 연락해 주세요.</p>
+      <p><strong>개발자:</strong> GgoomDev<br />
+         <strong>이메일:</strong> <a href="mailto:ggoomdev@gmail.com" style="color: var(--primary);">ggoomdev@gmail.com</a></p>
+    </section>
+
     <footer>© 2026 GgoomDev. All rights reserved.</footer>
   </main>
+
+  <script>
+    (function () {
+      var KEY = "offdocs_site_lang";
+      var buttons = document.querySelectorAll("[data-set-lang]");
+      function applyLang(lang, persist) {
+        var next = lang === "ko" ? "ko" : "en";
+        document.documentElement.setAttribute("data-lang", next);
+        document.documentElement.setAttribute("lang", next);
+        buttons.forEach(function (btn) {
+          var active = btn.getAttribute("data-set-lang") === next;
+          btn.classList.toggle("active", active);
+          btn.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+        if (persist) {
+          try { localStorage.setItem(KEY, next); } catch (e) {}
+        }
+      }
+      var params = new URLSearchParams(window.location.search);
+      var fromUrl = params.get("lang") || (window.location.hash === "#ko" ? "ko" : (window.location.hash === "#en" ? "en" : ""));
+      var saved = "";
+      try { saved = localStorage.getItem(KEY) || ""; } catch (e) {}
+      applyLang(fromUrl || saved || "en", Boolean(fromUrl));
+      buttons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          applyLang(btn.getAttribute("data-set-lang"), true);
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
